@@ -1,0 +1,23 @@
+name: CLI checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Use the minimum supported Rust toolchain
+        run: rustup toolchain install 1.89.0 --profile minimal --component rustfmt,clippy
+      - run: cargo +1.89.0 fmt --all -- --check
+      - run: cargo +1.89.0 clippy --offline --locked --all-targets -- -D warnings
+      - run: cargo +1.89.0 test --offline --locked
+      - run: cargo +1.89.0 build --offline --locked --release
+      - run: python3 examples/showcase.py

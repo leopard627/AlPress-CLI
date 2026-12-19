@@ -1,0 +1,17 @@
+[package]
+name = "alpress"
+version = "0.3.0"
+rust-version = "1.89"
+edition = "2024"
+description = "Compress terminal output for coding agents and recover the original locally"
+license = "Apache-2.0"
+readme = "README.md"
+keywords = ["cli", "terminal", "compression", "developer-tools", "agents"]
+categories = ["command-line-utilities", "development-tools"]
+publish = false
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

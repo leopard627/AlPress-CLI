@@ -1,0 +1,212 @@
+tests npm test
+tests npm run test:ci
+tests pnpm --filter api exec vitest run
+tests pnpm -r test
+tests yarn workspace api test
+tests corepack pnpm -C app test
+tests bun test
+tests bunx jest
+tests npx --yes vitest run
+tests npm exec -- playwright test
+tests npx cypress run
+tests npx mocha
+tests node --test invoice.test.js
+tests tsx --test invoice.test.ts
+tests node ./node_modules/jest/bin/jest.js
+tests deno test
+tests nx run-many --target=test
+tests turbo run test
+tests ng test --no-watch
+build npm run build
+build npx next build
+build npx vite build
+build astro build
+build deno compile main.ts
+build npx react-native build-android
+build npx react-native run-ios --no-packager
+lint pnpm exec tsc --noEmit
+lint node --check lib.js
+lint deno lint
+lint vue-tsc --noEmit
+lint bunx biome check
+lint npx prettier --check .
+lint npx eslint src
+lint yarn typecheck
+tests cargo +nightly test
+tests cargo nextest run
+tests cargo t
+build cargo build --release
+build cargo check
+lint cargo clippy
+lint cargo fmt --check
+tests go -C ./api test -v ./...
+tests gotestsum
+build go build ./...
+lint go vet ./...
+lint golangci-lint run
+tests /usr/bin/env MODE=ci poetry run python3.13 -m pytest -q
+tests /project/.venv/bin/pytest -v
+tests python3 -m unittest discover
+tests uv run --frozen -m pytest
+tests uv run --with pytest pytest
+tests pipenv run python -m pytest
+tests conda run -n tools pytest
+tests pdm run pytest
+tests hatch run nose2
+tests python3 manage.py test
+tests python3 -m django test
+tests python -m coverage run -m pytest
+tests tox
+tests nox
+tests behave
+build python -m build
+build python3 -m compileall src
+lint uvx ruff check
+lint pipx run mypy .
+lint ruff format --check
+lint python -m pylint .
+lint black --check .
+lint pyright
+tests ./gradlew :app:testDebugUnitTest
+tests ./gradlew :app:connectedDebugAndroidTest
+tests mvn clean verify
+tests ./mvnw -q test
+tests gradle integrationTest
+tests sbt test
+tests mill module.test
+build mvnd package
+build ./gradlew :app:assembleRelease
+build sbt compile
+lint ./gradlew :app:lintRelease
+lint ktlint
+tests swift test
+tests xcrun --sdk macosx swift test
+tests xcodebuild -scheme App test
+build swift build
+build xcodebuild -scheme App build
+lint swiftlint
+tests dart test
+tests flutter test
+build flutter build apk
+lint dart analyze
+tests ctest --output-on-failure
+tests ninja test
+tests make check
+raw cmake-test-unknown
+tests bazel test //lib/...
+tests meson test
+tests zig test lib.zig
+build cmake -S . -B build
+build cmake --build build
+build bazelisk build //lib/...
+build meson compile
+build g++-14 -c lib.cpp
+build clang -c file.c
+build ninja all
+lint gcc -fsyntax-only lib.c
+lint clang++ -fsyntax-only lib.cpp
+lint clang-tidy app.cpp
+lint cppcheck src
+tests dotnet test
+build dotnet build
+lint dotnet format --verify-no-changes
+tests bundle exec rspec
+tests bin/rails test
+tests rake test:system
+tests ruby3.3 test/invoice_test.rb
+lint bundle exec rubocop
+lint ruby -c lib.rb
+tests php8.3 vendor/bin/phpunit
+tests vendor/bin/pest
+tests php artisan test
+tests composer run-script test
+lint vendor/bin/phpstan analyse
+lint php vendor/bin/psalm
+tests rebar3 as test eunit
+tests rebar3 ct
+build rebar3 compile
+lint rebar3 dialyzer
+tests mix test
+build mix compile
+lint mix credo
+tests cabal v2-test
+tests stack build --test
+build ghc --make Main.hs
+lint hlint src
+tests dune runtest
+tests lein test
+tests prove t
+tests bats test
+tests shellspec
+lint shellcheck script.sh
+lint shfmt -l .
+git git -C ./api --no-pager diff --cached
+git git log --oneline
+git git status
+search rg -n TODO src
+search grep -rn TODO src
+logs docker compose logs app
+logs kubectl logs app
+logs podman logs app
+infra docker --context desktop build .
+infra docker buildx build .
+infra docker image pull alpine
+infra podman compose pull
+infra terraform -chdir=prod plan
+infra tofu validate
+infra aws --profile test s3 sync src dst
+infra az acr build .
+infra az storage blob upload
+infra gcloud builds submit
+infra helm dependency update
+infra brew install demo
+infra apt-get install demo
+infra npm ci
+infra uv pip install demo
+infra python3 -m pip install demo
+infra bundle install
+infra composer install
+ml nvidia-smi
+ml nvcc --compile kernel.cu
+ml ollama pull example
+ml hf download example
+ml llama-bench -m weights
+ml trtexec --onnx=app.onnx
+raw git diff --binary
+raw git status --porcelain
+raw git apply diff.patch
+raw cargo test --message-format=json
+raw cargo fmt
+raw go test -json
+raw python3.14 script.py
+raw python -m http.server
+raw python -m pytest --pdb
+raw pytest --junitxml=report.xml
+raw npx vitest --watch
+raw node --test --test-reporter=json
+raw node server.js
+raw npm run test:watch
+raw pnpm --filter api dev
+raw npx react-native run-android
+raw eslint -fjson .
+raw shellcheck --format=json check.sh
+raw swift run
+raw mix phx.server
+raw php artisan serve
+raw dotnet watch test
+raw docker compose up
+raw docker logs -f app
+raw podman logs --follow app
+raw kubectl logs -f app
+raw terraform apply
+raw terraform plan -out=plan.bin
+raw aws s3 cp src dst --output json
+raw az storage blob upload --account-key example
+raw nvidia-smi --query-gpu=name
+raw nvidia-smi -l 1
+raw ollama run example
+raw rg -n --json TODO src
+raw sh -c pytest
+raw ssh host pytest
+raw env env env env env env env env pytest
+raw team check
