@@ -26,7 +26,9 @@ Each example generates a finite UTF-8 stream and pipes it into the actual `alpre
 
 ## Results on an Intel Mac · Intel Mac 측정 결과
 
-AlPress CLI 0.3.0-rc.2 · Rust 1.100.1 · Python 3.13.1 · tiktoken 0.14.0 · 2026-12-19
+AlPress CLI 0.3.0 · Rust 1.100.1 · Python 3.13.1 · tiktoken 0.14.0 · 2026-12-20 KST
+
+[All benchmark suites](https://github.com/leopard627/AlPress-benchmarks/blob/v0.3.0/README.md) · [전체 벤치마크 결과](https://github.com/leopard627/AlPress-benchmarks/blob/v0.3.0/README.ko.md)
 
 | Case | Filter | Input | First output | Reduction |
 |---|---|---:|---:|---:|

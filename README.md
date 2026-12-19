@@ -11,6 +11,19 @@
 
 **Rust · Zero runtime dependencies · Works offline · Apache-2.0**
 
+## Token savings by workload
+
+[Full results](https://github.com/leopard627/AlPress-benchmarks/blob/v0.3.0/README.md) · [Per-command rows](https://github.com/leopard627/AlPress-benchmarks/blob/v0.3.0/results/commands.csv) · [Reproduce](https://github.com/leopard627/AlPress-benchmarks/blob/v0.3.0/REPRODUCE.md)
+
+| AlPress CLI 0.3.0 | Cases | Original → first output | Reduction | Selected checks |
+|---|---:|---:|---:|---:|
+| Commands · default | 60 | 70,888 → 23,504 | **66.84%** | 60/60 cases |
+| Same commands · `--outline` | 60 | 70,888 → 17,797 | **74.89%** | 60/60 cases |
+| [Fixed outputs](https://github.com/leopard627/AlPress-benchmarks/blob/v0.3.0/results/fixtures.csv) | 100 | 26,919 → 14,526 | **46.04%** | 586/586 markers |
+| [Synthetic examples](examples/README.md) | 30 | 18,217 → 3,197 | **82.45%** | 81/81 markers |
+
+We ran Git, grep and Cargo in 12 generated projects and checked literal markers and exit codes. Outline can omit string values and Git commit IDs. Across 100 fixed outputs, 92 files had designated markers, all 85 changed outputs replayed byte for byte and 15 passed through unchanged. The marker check covers selected text. Token counts use `o200k_base` and include replay IDs. Later reads add tokens.
+
 ## A broken Android build in five lines
 
 Forty up-to-date Gradle tasks, one broken Kotlin file. The first output takes **45 tokens instead of 627** on this [synthetic build](examples/README.md). Replay IDs below stand in for the ID your terminal prints.
@@ -25,9 +38,15 @@ BUILD FAILED in 3s
 
 ## Try it in a minute
 
+[macOS download and checksum](https://github.com/leopard627/AlPress-CLI/releases/tag/v0.3.0) · [CLI guide](https://alprouter.com/en/docs/alpress#cli)
+
+The macOS ZIP supports Apple Silicon and Intel. The build is ad hoc signed and has no Apple notarization. macOS may block it. You can also build from source below.
+
 From a source checkout, use Rust 1.89 or newer on macOS or Linux. On Windows, use a Linux environment such as WSL. No account, model, background service or shell hook is required.
 
 ```sh
+git clone --branch v0.3.0 --depth 1 https://github.com/leopard627/AlPress-CLI.git
+cd AlPress-CLI
 cargo install --path . --locked --offline
 cargo build --release --locked --offline
 alpress --version

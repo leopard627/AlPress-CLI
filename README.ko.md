@@ -11,6 +11,19 @@
 
 **Rust · 외부 런타임 의존성 0개 · 오프라인 실행 · Apache-2.0**
 
+## 작업별 토큰 절감률
+
+[전체 결과](https://github.com/leopard627/AlPress-benchmarks/blob/v0.3.0/README.ko.md) · [명령별 측정 자료](https://github.com/leopard627/AlPress-benchmarks/blob/v0.3.0/results/commands.csv) · [재현 방법](https://github.com/leopard627/AlPress-benchmarks/blob/v0.3.0/REPRODUCE.md)
+
+| AlPress CLI 0.3.0 | 건수 | 원문 → 첫 출력 토큰 | 절감률 | 검사 결과 |
+|---|---:|---:|---:|---|
+| 명령 실행 · 기본 | 60 | 70,888 → 23,504 | **66.84%** | 60/60건 |
+| 동일 명령 · `--outline` | 60 | 70,888 → 17,797 | **74.89%** | 60/60건 |
+| [고정 출력](https://github.com/leopard627/AlPress-benchmarks/blob/v0.3.0/results/fixtures.csv) | 100 | 26,919 → 14,526 | **46.04%** | 지정 문구 586/586개 |
+| [합성 예제](examples/README.md) | 30 | 18,217 → 3,197 | **82.45%** | 지정 문구 81/81개 |
+
+테스트 프로젝트 12개에서 Git, grep, Cargo를 실행해 지정 문구와 종료 코드를 확인했습니다. outline은 일부 문자열 값과 Git 커밋 ID를 생략할 수 있습니다. 고정 출력 100개 중 92개에 검사 문구가 있었습니다. 압축한 85개는 바이트 단위로 정확하게 복원했고 15개는 그대로 전달했습니다. 문구 확인은 지정한 항목에 한정됩니다. `o200k_base`로 복원 ID를 포함한 첫 출력을 셌습니다. 원문을 다시 읽으면 토큰이 추가됩니다.
+
 ## 안드로이드 빌드가 왜 실패했는지 다섯 줄로 확인하세요
 
 Gradle 작업 40개가 최신 상태였고 Kotlin 파일 하나에서 오류가 났습니다. [이 합성 예제](examples/README.md)에서 첫 전달량은 **627토큰에서 45토큰으로** 줄었습니다. 아래 `<ID>` 자리에는 실제 실행 시 복원 번호가 표시됩니다.
@@ -25,9 +38,15 @@ BUILD FAILED in 3s
 
 ## 내 컴퓨터에서 바로 실행하기
 
+[macOS 다운로드와 체크섬](https://github.com/leopard627/AlPress-CLI/releases/tag/v0.3.0) · [사용 가이드](https://alprouter.com/docs/alpress#cli)
+
+macOS용 ZIP은 Apple Silicon과 Intel을 지원합니다. 임시 서명한 빌드로 Apple 공증을 받지 않아 실행이 차단될 수 있습니다. 아래 명령으로 직접 빌드할 수도 있습니다.
+
 macOS 또는 Linux에서 Rust 1.89 이상을 설치한 뒤 소스 폴더에서 실행하세요. Windows에서는 WSL 같은 Linux 환경을 사용하세요. 회원가입, API 키, 백그라운드 서비스가 필요 없고 셸 설정도 자동으로 바뀌지 않습니다.
 
 ```sh
+git clone --branch v0.3.0 --depth 1 https://github.com/leopard627/AlPress-CLI.git
+cd AlPress-CLI
 cargo install --path . --locked --offline
 cargo build --release --locked --offline
 alpress --version
