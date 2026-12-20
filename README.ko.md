@@ -11,6 +11,46 @@
 
 **Rust · 외부 런타임 의존성 0개 · 오프라인 실행 · Apache-2.0**
 
+[Homebrew](https://github.com/leopard627/homebrew-tap) · [crates.io](https://crates.io/crates/alpress) · [사용 가이드](https://alprouter.com/docs/alpress#cli)
+
+## 설치
+
+아래 방법 중 하나만 선택하세요. AlPress는 macOS와 Linux에서 가입이나 API 키 없이 실행됩니다. Windows에서는 WSL을 사용할 수 있습니다.
+
+**Homebrew**
+
+```sh
+brew install leopard627/tap/alpress
+```
+
+**Cargo** (Rust 1.89 이상)
+
+```sh
+cargo install alpress --locked
+```
+
+**설치 확인**
+
+```sh
+alpress --version
+alpress detect -- cargo test
+```
+
+두 번째 명령은 실제 테스트를 실행하지 않고 `tests`를 출력합니다. 이전 버전이 보이면 `type -a alpress`로 실행 경로를 확인하세요. Homebrew로 설치했다면 `brew update && brew upgrade leopard627/tap/alpress`로 업데이트하고, Cargo로 설치했다면 같은 설치 명령을 다시 실행하세요.
+
+<details>
+<summary>소스 빌드와 macOS 직접 다운로드</summary>
+
+```sh
+git clone --branch v0.3.0 --depth 1 https://github.com/leopard627/AlPress-CLI.git
+cd AlPress-CLI
+cargo install --path . --locked --offline
+```
+
+[macOS ZIP과 체크섬](https://github.com/leopard627/AlPress-CLI/releases/tag/v0.3.0)은 Apple Silicon과 Intel 공용입니다. ZIP에 담긴 실행 파일은 임시 서명한 빌드로 Apple 공증을 받지 않아 실행이 차단될 수 있습니다.
+
+</details>
+
 ## 작업별 토큰 절감률
 
 [전체 결과](https://github.com/leopard627/AlPress-benchmarks/blob/v0.3.0/README.ko.md) · [명령별 측정 자료](https://github.com/leopard627/AlPress-benchmarks/blob/v0.3.0/results/commands.csv) · [재현 방법](https://github.com/leopard627/AlPress-benchmarks/blob/v0.3.0/REPRODUCE.md)
@@ -37,21 +77,6 @@ BUILD FAILED in 3s
 ```
 
 ## 내 컴퓨터에서 바로 실행하기
-
-[macOS 다운로드와 체크섬](https://github.com/leopard627/AlPress-CLI/releases/tag/v0.3.0) · [사용 가이드](https://alprouter.com/docs/alpress#cli)
-
-macOS용 ZIP은 Apple Silicon과 Intel을 지원합니다. 임시 서명한 빌드로 Apple 공증을 받지 않아 실행이 차단될 수 있습니다. 아래 명령으로 직접 빌드할 수도 있습니다.
-
-macOS 또는 Linux에서 Rust 1.89 이상을 설치한 뒤 소스 폴더에서 실행하세요. Windows에서는 WSL 같은 Linux 환경을 사용하세요. 회원가입, API 키, 백그라운드 서비스가 필요 없고 셸 설정도 자동으로 바뀌지 않습니다.
-
-```sh
-git clone --branch v0.3.0 --depth 1 https://github.com/leopard627/AlPress-CLI.git
-cd AlPress-CLI
-cargo install --path . --locked --offline
-cargo build --release --locked --offline
-alpress --version
-alpress detect -- cargo test
-```
 
 실제 프로젝트 없이도 아래 예제를 복사해 압축을 확인할 수 있습니다.
 

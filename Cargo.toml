@@ -8,7 +8,9 @@ license = "Apache-2.0"
 readme = "README.md"
 keywords = ["cli", "terminal", "compression", "developer-tools", "agents"]
 categories = ["command-line-utilities", "development-tools"]
-publish = false
+repository = "https://github.com/leopard627/AlPress-CLI"
+homepage = "https://alprouter.com/addons/alpress"
+publish = ["crates-io"]
 
 [profile.release]
 lto = true
